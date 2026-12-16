@@ -15,12 +15,22 @@ export function Sidebar() {
               Run Payroll
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/contractor-payments" className={linkClass}>
+              Pay contractors
+            </NavLink>
+          </li>
         </ul>
         <div className={styles.groupHeading}>People</div>
         <ul className={styles.list}>
           <li>
             <NavLink to="/employees" className={linkClass}>
               Employees
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/contractors" className={linkClass}>
+              Contractors
             </NavLink>
           </li>
         </ul>

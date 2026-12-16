@@ -6,6 +6,7 @@ import {
   CompensationAdd,
   CompensationAddAnother,
   CompensationEdit,
+  ContinueOnboarding,
   DeductionAdd,
   DeductionEdit,
   DocumentView,
@@ -36,6 +37,7 @@ export const ManageEmployeesRoutes = (
         <Route path="taxes" element={<TaxesTab />} />
         <Route path="documents" element={<DocumentsTab />} />
       </Route>
+      <Route path="onboarding" element={<ContinueOnboarding />} />
       <Route path="profile/edit" element={<ProfileEdit />} />
       <Route path="home-address/edit" element={<HomeAddressEdit />} />
       <Route path="work-address/edit" element={<WorkAddressEdit />} />

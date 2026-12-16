@@ -22,6 +22,14 @@ export function PayrollLanding() {
             navigate(`/run-payroll/${payrollUuid}/overview`);
             break;
           }
+          // Transition payrolls (created by the API after a pay schedule change)
+          // need their settings confirmed before the normal configuration step.
+          case componentEvents.RUN_TRANSITION_PAYROLL:
+          case componentEvents.TRANSITION_PAYROLL_SELECTED: {
+            const { payrollUuid } = payload as { payrollUuid?: string };
+            if (payrollUuid) navigate(`/run-payroll/${payrollUuid}/transition`);
+            break;
+          }
           case componentEvents.RUN_OFF_CYCLE_PAYROLL:
             navigate("/run-payroll/off-cycle");
             break;
@@ -43,6 +51,22 @@ export function OffCycleCreate() {
         if (type === componentEvents.OFF_CYCLE_CREATED) {
           const { payrollUuid } = payload as { payrollUuid: string };
           navigate(`/run-payroll/${payrollUuid}/configuration`);
+        }
+      }}
+    />
+  );
+}
+
+export function TransitionConfiguration() {
+  const { payrollId } = useParams<"payrollId">();
+  const navigate = useNavigate();
+  return (
+    <Payroll.TransitionConfiguration
+      companyId={COMPANY_ID}
+      payrollId={payrollId!}
+      onEvent={(type) => {
+        if (type === componentEvents.TRANSITION_CONFIGURED) {
+          navigate(`/run-payroll/${payrollId}/configuration`);
         }
       }}
     />

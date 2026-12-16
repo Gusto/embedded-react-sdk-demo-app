@@ -1,5 +1,7 @@
 import { Route } from "react-router-dom";
 import { AppShell } from "./components/AppShell/AppShell";
+import { ContractorPaymentsRoutes } from "./contractor-payments/routes";
+import { ContractorsRoutes } from "./contractors/routes";
 import { ManageEmployeesRoutes } from "./manage-employees/routes";
 import { BankAccount } from "./pages/BankAccount";
 import { Documents } from "./pages/Documents";
@@ -14,7 +16,9 @@ import { TimeOffRoutes } from "./time-off/routes";
 export const OnboardedCompanyRoutes = (
   <Route element={<AppShell />}>
     {RunPayrollRoutes}
+    {ContractorPaymentsRoutes}
     {ManageEmployeesRoutes}
+    {ContractorsRoutes}
     {TerminationsRoutes}
     {TimeOffRoutes}
     <Route path="/bank-account" element={<BankAccount />} />

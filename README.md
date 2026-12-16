@@ -72,6 +72,8 @@ Top-level flows:
   - Manage employees - [manage-employees/](./frontend/src/demos/onboarded-company/manage-employees/)
   - Terminations - [terminations/](./frontend/src/demos/onboarded-company/terminations/)
   - Time off - [time-off/](./frontend/src/demos/onboarded-company/time-off/)
+  - Contractors (list, onboarding, dashboard, dismiss/rehire) - [contractors/](./frontend/src/demos/onboarded-company/contractors/)
+  - Contractor payments (pay, historical payments, payment history) - [contractor-payments/](./frontend/src/demos/onboarded-company/contractor-payments/)
   - Company settings (bank account, locations, federal taxes, state taxes, pay
     schedule, documents) - [pages/](./frontend/src/demos/onboarded-company/pages/)
 - **Employee onboarding** - [frontend/src/demos/employee-onboarding/](./frontend/src/demos/employee-onboarding/) -
@@ -174,7 +176,7 @@ If you already have a company you'd like to use with this demo, you can place it
   # 2. Create a partner-managed company with that token
   curl --request POST \
   --url https://api.gusto-demo.com/v1/partner_managed_companies \
-  --header 'X-Gusto-API-Version: 2025-11-15' \
+  --header 'X-Gusto-API-Version: 2026-06-15' \
   --header 'authorization: Bearer YOUR_SYSTEM_ACCESS_TOKEN' \
   --header 'content-type: application/json' \
   --data '{ "user": { "first_name": "FIRST_NAME", "last_name": "LAST_NAME", "email": "EMAIL" }, "company": { "name": "MY_COMPANY_NAME" } }'

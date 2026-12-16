@@ -116,7 +116,7 @@ function DocumentSignerEntry({
   if (employeePending || formsPending) return null;
 
   const i9Enabled =
-    employeeData?.employee?.onboardingDocumentsConfig?.i9Document === true;
+    employeeData?.employeeShow?.onboardingDocumentsConfig?.i9Document === true;
   const i9Form = formsData?.forms?.find((form) => form.name === I9_FORM_NAME);
   const needsI9Form = i9Enabled && (!i9Form || i9Form.requiresSigning === true);
 

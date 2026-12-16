@@ -20,6 +20,11 @@ export function EmployeeListPage() {
             navigate(`/employees/${employeeId}/basic-details`);
             break;
           }
+          case componentEvents.EMPLOYEE_MANAGEMENT_CONTINUE_ONBOARDING: {
+            const { employeeId } = payload as { employeeId: string };
+            navigate(`/employees/${employeeId}/onboarding`);
+            break;
+          }
           case componentEvents.EMPLOYEE_CREATE:
             navigate("/employees/new");
             break;
@@ -46,6 +51,34 @@ export function AddEmployee() {
       </Link>
       <EmployeeOnboarding.OnboardingExecutionFlow
         companyId={COMPANY_ID}
+        onEvent={(type) => {
+          if (
+            type === componentEvents.EMPLOYEES_LIST ||
+            type === componentEvents.CANCEL
+          ) {
+            navigate("/employees");
+          }
+        }}
+      />
+    </>
+  );
+}
+
+// Employees who haven't finished onboarding (or are awaiting admin review after
+// self-onboarding) emit continueOnboarding instead of employee/update. We don't
+// pass the list's onboardingStatus along: the Profile step reads the live status
+// itself, so a value carried through the URL would only go stale.
+export function ContinueOnboarding() {
+  const { employeeId } = useParams<"employeeId">();
+  const navigate = useNavigate();
+  return (
+    <>
+      <Link to="/employees" className={styles.backLink}>
+        <span aria-hidden="true">&larr;</span>Back to employees
+      </Link>
+      <EmployeeOnboarding.OnboardingExecutionFlow
+        companyId={COMPANY_ID}
+        initialEmployeeId={employeeId}
         onEvent={(type) => {
           if (
             type === componentEvents.EMPLOYEES_LIST ||
