@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ContractorManagement,
   ContractorOnboarding,
@@ -8,7 +8,7 @@ import {
 } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
 import { createPersistedStore } from "../../../../shared/persistedStore";
-import styles from "./Contractors.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK contractor blocks behind react-router so
 // each step owns a URL. For a turnkey integration, skip all of this and render
@@ -45,9 +45,7 @@ type ProfileDonePayload = {
 function BackToContractors({ children }: { children: ReactNode }) {
   return (
     <>
-      <Link to="/contractors" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to contractors
-      </Link>
+      <BackLink to="/contractors">Back to contractors</BackLink>
       {children}
     </>
   );

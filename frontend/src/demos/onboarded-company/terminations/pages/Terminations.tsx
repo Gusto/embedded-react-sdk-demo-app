@@ -1,11 +1,11 @@
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   EmployeeManagement,
   Payroll,
   componentEvents,
 } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
-import styles from "./Terminations.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK termination blocks behind react-router so
 // each step owns a URL. For a turnkey integration, skip all of this and render
@@ -29,9 +29,7 @@ export function TerminateForm() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <EmployeeManagement.TerminateEmployee
         companyId={COMPANY_ID}
         employeeId={employeeId!}
@@ -72,9 +70,7 @@ export function Summary() {
   const payrollUuid = searchParams.get("payrollUuid") ?? undefined;
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <EmployeeManagement.TerminationSummary
         companyId={COMPANY_ID}
         employeeId={employeeId!}
@@ -116,9 +112,7 @@ export function PayPeriodSelection() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <Payroll.DismissalPayPeriodSelection
         companyId={COMPANY_ID}
         employeeId={employeeId!}

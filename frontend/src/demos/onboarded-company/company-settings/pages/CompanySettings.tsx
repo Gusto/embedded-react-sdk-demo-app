@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { CompanyManagement, componentEvents } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
-import styles from "./CompanySettings.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK company-management blocks behind
 // react-router so each step owns a URL. For a turnkey integration, skip all of
@@ -36,9 +36,7 @@ function BackToSettings({
 }) {
   return (
     <>
-      <Link to={`/company-settings/${tab}`} className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to company settings
-      </Link>
+      <BackLink to={`/company-settings/${tab}`}>Back to company settings</BackLink>
       {children}
     </>
   );

@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
+import { BackLink } from "../../../../../shared/BackLink/BackLink";
 import styles from "./DashboardTabs.module.css";
 
 const TABS = [
@@ -13,18 +14,18 @@ export function DashboardTabs() {
     isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab;
 
   return (
-    <div className={styles.layout}>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
-      <nav className={styles.tabs} aria-label="Employee management">
-        {TABS.map((tab) => (
-          <NavLink key={tab.to} to={tab.to} className={linkClass}>
-            {tab.label}
-          </NavLink>
-        ))}
-      </nav>
-      <Outlet />
+    <div>
+      <BackLink to="/employees">Back to employees</BackLink>
+      <div className={styles.layout}>
+        <nav className={styles.tabs} aria-label="Employee management">
+          {TABS.map((tab) => (
+            <NavLink key={tab.to} to={tab.to} className={linkClass}>
+              {tab.label}
+            </NavLink>
+          ))}
+        </nav>
+        <Outlet />
+      </div>
     </div>
   );
 }

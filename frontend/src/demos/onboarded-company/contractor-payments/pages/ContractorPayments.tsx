@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ContractorManagement,
   InformationRequests,
   componentEvents,
 } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
-import styles from "./ContractorPayments.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK contractor payment blocks behind
 // react-router so each step owns a URL. For a turnkey integration, skip all of
@@ -16,9 +16,7 @@ import styles from "./ContractorPayments.module.css";
 function BackToPayments({ children }: { children: ReactNode }) {
   return (
     <>
-      <Link to="/contractor-payments" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to contractor payments
-      </Link>
+      <BackLink to="/contractor-payments">Back to contractor payments</BackLink>
       {children}
     </>
   );
@@ -158,12 +156,7 @@ export function PaymentStatement() {
   >();
   return (
     <>
-      <Link
-        to={`/contractor-payments/${paymentGroupId}`}
-        className={styles.backLink}
-      >
-        <span aria-hidden="true">&larr;</span>Back to payment
-      </Link>
+      <BackLink to={`/contractor-payments/${paymentGroupId}`}>Back to payment</BackLink>
       <ContractorManagement.PaymentStatement
         paymentGroupId={paymentGroupId!}
         contractorUuid={contractorId!}

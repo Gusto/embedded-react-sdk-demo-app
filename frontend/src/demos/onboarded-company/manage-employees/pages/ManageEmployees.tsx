@@ -1,7 +1,7 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { EmployeeManagement, EmployeeOnboarding, componentEvents } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
-import styles from "./ManageEmployees.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK employee-management blocks behind
 // react-router so each step owns a URL. For a turnkey integration, skip all of
@@ -46,9 +46,7 @@ export function AddEmployee() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <EmployeeOnboarding.OnboardingExecutionFlow
         companyId={COMPANY_ID}
         onEvent={(type) => {
@@ -73,9 +71,7 @@ export function ContinueOnboarding() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <EmployeeOnboarding.OnboardingExecutionFlow
         companyId={COMPANY_ID}
         initialEmployeeId={employeeId}
