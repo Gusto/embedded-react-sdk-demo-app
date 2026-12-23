@@ -7,6 +7,7 @@ import {
   Overview,
   PayrollLanding,
   Receipts,
+  TransitionConfiguration,
 } from "./pages/RunPayroll";
 
 // Nested in the onboarded-company AppShell so each step renders in the
@@ -18,6 +19,7 @@ export const RunPayrollRoutes = (
     <Route path="blockers" element={<Blockers />} />
     <Route path="off-cycle" element={<OffCycleCreate />} />
     <Route path=":payrollId">
+      <Route path="transition" element={<TransitionConfiguration />} />
       <Route path="configuration" element={<Configuration />} />
       <Route path="overview" element={<Overview />} />
       <Route path="edit-employee/:employeeId" element={<EditEmployee />} />

@@ -67,7 +67,6 @@ export function ProfileCreate() {
     <EmployeeOnboarding.Profile
       companyId={COMPANY_ID}
       isAdmin
-      isSelfOnboardingEnabled
       onEvent={(type, payload) => {
         switch (type) {
           case componentEvents.EMPLOYEE_PROFILE_DONE: {
@@ -102,7 +101,6 @@ export function ProfileEdit() {
       companyId={COMPANY_ID}
       employeeId={employeeId}
       isAdmin
-      isSelfOnboardingEnabled
       onEvent={(type, payload) => {
         switch (type) {
           case componentEvents.EMPLOYEE_PROFILE_DONE: {

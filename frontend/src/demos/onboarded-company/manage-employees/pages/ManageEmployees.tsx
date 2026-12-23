@@ -1,7 +1,7 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { EmployeeManagement, EmployeeOnboarding, componentEvents } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
-import styles from "./ManageEmployees.module.css";
+import { BackLink } from "../../../../shared/BackLink/BackLink";
 
 // This demo composes the individual SDK employee-management blocks behind
 // react-router so each step owns a URL. For a turnkey integration, skip all of
@@ -18,6 +18,11 @@ export function EmployeeListPage() {
           case componentEvents.EMPLOYEE_UPDATE: {
             const { employeeId } = payload as { employeeId: string };
             navigate(`/employees/${employeeId}/basic-details`);
+            break;
+          }
+          case componentEvents.EMPLOYEE_MANAGEMENT_CONTINUE_ONBOARDING: {
+            const { employeeId } = payload as { employeeId: string };
+            navigate(`/employees/${employeeId}/onboarding`);
             break;
           }
           case componentEvents.EMPLOYEE_CREATE:
@@ -41,11 +46,35 @@ export function AddEmployee() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/employees" className={styles.backLink}>
-        <span aria-hidden="true">&larr;</span>Back to employees
-      </Link>
+      <BackLink to="/employees">Back to employees</BackLink>
       <EmployeeOnboarding.OnboardingExecutionFlow
         companyId={COMPANY_ID}
+        onEvent={(type) => {
+          if (
+            type === componentEvents.EMPLOYEES_LIST ||
+            type === componentEvents.CANCEL
+          ) {
+            navigate("/employees");
+          }
+        }}
+      />
+    </>
+  );
+}
+
+// Employees who haven't finished onboarding (or are awaiting admin review after
+// self-onboarding) emit continueOnboarding instead of employee/update. We don't
+// pass the list's onboardingStatus along: the Profile step reads the live status
+// itself, so a value carried through the URL would only go stale.
+export function ContinueOnboarding() {
+  const { employeeId } = useParams<"employeeId">();
+  const navigate = useNavigate();
+  return (
+    <>
+      <BackLink to="/employees">Back to employees</BackLink>
+      <EmployeeOnboarding.OnboardingExecutionFlow
+        companyId={COMPANY_ID}
+        initialEmployeeId={employeeId}
         onEvent={(type) => {
           if (
             type === componentEvents.EMPLOYEES_LIST ||
@@ -100,6 +129,9 @@ export function JobAndPayTab() {
         navigate(`/employees/${employeeId}/compensation/${jobId}/edit`);
         break;
       }
+      case componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_HISTORY_REQUESTED:
+        navigate(`/employees/${employeeId}/compensation/history`);
+        break;
       case componentEvents.EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED:
         navigate(`/employees/${employeeId}/payment-method/add`);
         break;
@@ -349,6 +381,21 @@ export function CompensationEdit() {
           type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_SUBMITTED ||
           type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_CANCELLED
         ) {
+          navigate(`/employees/${employeeId}/job-and-pay`);
+        }
+      }}
+    />
+  );
+}
+
+export function CompensationHistory() {
+  const { employeeId } = useParams<"employeeId">();
+  const navigate = useNavigate();
+  return (
+    <EmployeeManagement.CompensationHistory
+      employeeId={employeeId!}
+      onEvent={(type) => {
+        if (type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_HISTORY_CLOSED) {
           navigate(`/employees/${employeeId}/job-and-pay`);
         }
       }}
