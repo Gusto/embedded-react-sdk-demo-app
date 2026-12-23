@@ -1,6 +1,8 @@
-import { useNavigate, useParams } from "react-router-dom";
+import type { ReactNode } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { CompanyManagement, componentEvents } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
+import styles from "./CompanySettings.module.css";
 
 // This demo composes the individual SDK company-management blocks behind
 // react-router so each step owns a URL. For a turnkey integration, skip all of
@@ -18,6 +20,28 @@ function parseDashboardTab(
   value: string | undefined,
 ): CompanyManagement.DashboardTab {
   return DASHBOARD_TABS.find((tab) => tab === value) ?? "companyDetails";
+}
+
+// The multi-record spokes (locations, bank account, pay schedules, state taxes,
+// company forms) are hubs with their own internal screens and no completion
+// event, so this link is the only way back to the cards. Don't leave on their
+// CANCEL events: those fire when an inner form is cancelled, and the spoke
+// already returns to its own list.
+function BackToSettings({
+  tab,
+  children,
+}: {
+  tab: CompanyManagement.DashboardTab;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <Link to={`/company-settings/${tab}`} className={styles.backLink}>
+        <span aria-hidden="true">&larr;</span>Back to company settings
+      </Link>
+      {children}
+    </>
+  );
 }
 
 export function Dashboard() {
@@ -92,71 +116,80 @@ export function Dashboard() {
 export function IndustryEdit() {
   const navigate = useNavigate();
   return (
-    <CompanyManagement.IndustryEditForm
-      companyId={COMPANY_ID}
-      onEvent={(type) => {
-        if (type === componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED) {
-          navigate("/company-settings/companyDetails");
-        }
-      }}
-    />
+    <BackToSettings tab="companyDetails">
+      <CompanyManagement.IndustryEditForm
+        companyId={COMPANY_ID}
+        onEvent={(type) => {
+          if (type === componentEvents.COMPANY_MANAGEMENT_INDUSTRY_UPDATED) {
+            navigate("/company-settings/companyDetails");
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
-// The multi-record spokes (locations, bank account, pay schedules, state taxes,
-// company forms) have their own internal screens and no completion event, so
-// users leave them with browser back or the sidebar. Don't leave on their
-// CANCEL events: those fire when an inner form is cancelled, and the spoke
-// already returns to its own list.
 export function Locations() {
   return (
-    <CompanyManagement.LocationsFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    <BackToSettings tab="companyDetails">
+      <CompanyManagement.LocationsFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    </BackToSettings>
   );
 }
 
 export function LocationAdd() {
   const navigate = useNavigate();
   return (
-    <CompanyManagement.LocationAddForm
-      companyId={COMPANY_ID}
-      onEvent={(type) => {
-        if (type === componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED) {
-          navigate("/company-settings/companyDetails");
-        }
-      }}
-    />
+    <BackToSettings tab="companyDetails">
+      <CompanyManagement.LocationAddForm
+        companyId={COMPANY_ID}
+        onEvent={(type) => {
+          if (type === componentEvents.COMPANY_MANAGEMENT_LOCATIONS_UPDATED) {
+            navigate("/company-settings/companyDetails");
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
 export function PaySchedules() {
   return (
-    <CompanyManagement.PayScheduleFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    <BackToSettings tab="pay">
+      <CompanyManagement.PayScheduleFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    </BackToSettings>
   );
 }
 
 export function BankAccount() {
   return (
-    <CompanyManagement.BankAccountFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    <BackToSettings tab="pay">
+      <CompanyManagement.BankAccountFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    </BackToSettings>
   );
 }
 
 export function FederalTaxesEdit() {
   const navigate = useNavigate();
   return (
-    <CompanyManagement.FederalTaxesEditForm
-      companyId={COMPANY_ID}
-      onEvent={(type) => {
-        if (type === componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED) {
-          navigate("/company-settings/taxes");
-        }
-      }}
-    />
+    <BackToSettings tab="taxes">
+      <CompanyManagement.FederalTaxesEditForm
+        companyId={COMPANY_ID}
+        onEvent={(type) => {
+          if (type === componentEvents.COMPANY_MANAGEMENT_FEDERAL_TAXES_UPDATED) {
+            navigate("/company-settings/taxes");
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
 export function StateTaxes() {
   return (
-    <CompanyManagement.StateTaxesFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    <BackToSettings tab="taxes">
+      <CompanyManagement.StateTaxesFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    </BackToSettings>
   );
 }
 
@@ -164,42 +197,48 @@ export function StateTaxesEdit() {
   const { state } = useParams<"state">();
   const navigate = useNavigate();
   return (
-    <CompanyManagement.StateTaxesEditForm
-      companyId={COMPANY_ID}
-      state={state!}
-      onEvent={(type) => {
-        if (type === componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED) {
-          navigate("/company-settings/taxes");
-        }
-      }}
-    />
+    <BackToSettings tab="taxes">
+      <CompanyManagement.StateTaxesEditForm
+        companyId={COMPANY_ID}
+        state={state!}
+        onEvent={(type) => {
+          if (type === componentEvents.COMPANY_MANAGEMENT_STATE_TAXES_UPDATED) {
+            navigate("/company-settings/taxes");
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
 export function StateTaxRates() {
   const { state } = useParams<"state">();
   return (
-    <CompanyManagement.TaxRateManagement
-      companyId={COMPANY_ID}
-      state={state!}
-      hideBackButton
-      onEvent={() => {}}
-    />
+    <BackToSettings tab="taxes">
+      <CompanyManagement.TaxRateManagement
+        companyId={COMPANY_ID}
+        state={state!}
+        hideBackButton
+        onEvent={() => {}}
+      />
+    </BackToSettings>
   );
 }
 
 export function TaxPaymentsList() {
   const navigate = useNavigate();
   return (
-    <CompanyManagement.TaxPaymentsList
-      companyId={COMPANY_ID}
-      onEvent={(type, payload) => {
-        if (type === componentEvents.TAX_PAYMENT_VIEW) {
-          const { taxPaymentId } = payload as { taxPaymentId: string };
-          navigate(`/company-settings/tax-payments/${taxPaymentId}`);
-        }
-      }}
-    />
+    <BackToSettings tab="taxes">
+      <CompanyManagement.TaxPaymentsList
+        companyId={COMPANY_ID}
+        onEvent={(type, payload) => {
+          if (type === componentEvents.TAX_PAYMENT_VIEW) {
+            const { taxPaymentId } = payload as { taxPaymentId: string };
+            navigate(`/company-settings/tax-payments/${taxPaymentId}`);
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
@@ -225,15 +264,17 @@ export function SignatoryEdit() {
   const { signatoryId } = useParams<"signatoryId">();
   const navigate = useNavigate();
   return (
-    <CompanyManagement.SignatoryEditForm
-      companyId={COMPANY_ID}
-      signatoryId={signatoryId}
-      onEvent={(type) => {
-        if (type === componentEvents.COMPANY_MANAGEMENT_SIGNATORY_UPDATED) {
-          navigate("/company-settings/documents");
-        }
-      }}
-    />
+    <BackToSettings tab="documents">
+      <CompanyManagement.SignatoryEditForm
+        companyId={COMPANY_ID}
+        signatoryId={signatoryId}
+        onEvent={(type) => {
+          if (type === componentEvents.COMPANY_MANAGEMENT_SIGNATORY_UPDATED) {
+            navigate("/company-settings/documents");
+          }
+        }}
+      />
+    </BackToSettings>
   );
 }
 
@@ -243,6 +284,8 @@ export function SignatoryEdit() {
 // the company's tax forms.
 export function CompanyForms() {
   return (
-    <CompanyManagement.CompanyFormsFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    <BackToSettings tab="documents">
+      <CompanyManagement.CompanyFormsFlow companyId={COMPANY_ID} onEvent={() => {}} />
+    </BackToSettings>
   );
 }

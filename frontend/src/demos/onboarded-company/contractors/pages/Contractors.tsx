@@ -1,4 +1,5 @@
-import { useNavigate, useParams } from "react-router-dom";
+import type { ReactNode } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ContractorManagement,
   ContractorOnboarding,
@@ -7,6 +8,7 @@ import {
 } from "@gusto/embedded-react-sdk";
 import { COMPANY_ID } from "../../../../config";
 import { createPersistedStore } from "../../../../shared/persistedStore";
+import styles from "./Contractors.module.css";
 
 // This demo composes the individual SDK contractor blocks behind react-router so
 // each step owns a URL. For a turnkey integration, skip all of this and render
@@ -39,6 +41,17 @@ type ProfileDonePayload = {
   onboardingStatus?: string;
   selfOnboarding: boolean;
 };
+
+function BackToContractors({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Link to="/contractors" className={styles.backLink}>
+        <span aria-hidden="true">&larr;</span>Back to contractors
+      </Link>
+      {children}
+    </>
+  );
+}
 
 export function ContractorListPage() {
   const navigate = useNavigate();
@@ -96,15 +109,17 @@ function navigateAfterProfile(
 export function ProfileCreate() {
   const navigate = useNavigate();
   return (
-    <ContractorOnboarding.ContractorProfile
-      companyId={COMPANY_ID}
-      isAdmin
-      onEvent={(type, payload) => {
-        if (type === componentEvents.CONTRACTOR_PROFILE_DONE) {
-          navigateAfterProfile(navigate, payload as ProfileDonePayload);
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.ContractorProfile
+        companyId={COMPANY_ID}
+        isAdmin
+        onEvent={(type, payload) => {
+          if (type === componentEvents.CONTRACTOR_PROFILE_DONE) {
+            navigateAfterProfile(navigate, payload as ProfileDonePayload);
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -112,16 +127,18 @@ export function ProfileEdit() {
   const { contractorId } = useParams<"contractorId">();
   const navigate = useNavigate();
   return (
-    <ContractorOnboarding.ContractorProfile
-      companyId={COMPANY_ID}
-      contractorId={contractorId}
-      isAdmin
-      onEvent={(type, payload) => {
-        if (type === componentEvents.CONTRACTOR_PROFILE_DONE) {
-          navigateAfterProfile(navigate, payload as ProfileDonePayload);
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.ContractorProfile
+        companyId={COMPANY_ID}
+        contractorId={contractorId}
+        isAdmin
+        onEvent={(type, payload) => {
+          if (type === componentEvents.CONTRACTOR_PROFILE_DONE) {
+            navigateAfterProfile(navigate, payload as ProfileDonePayload);
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -129,14 +146,16 @@ export function Address() {
   const { contractorId } = useParams<"contractorId">();
   const navigate = useNavigate();
   return (
-    <ContractorOnboarding.Address
-      contractorId={contractorId!}
-      onEvent={(type) => {
-        if (type === componentEvents.CONTRACTOR_ADDRESS_DONE) {
-          navigate(`/contractors/${contractorId}/onboarding/payment-method`);
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.Address
+        contractorId={contractorId!}
+        onEvent={(type) => {
+          if (type === componentEvents.CONTRACTOR_ADDRESS_DONE) {
+            navigate(`/contractors/${contractorId}/onboarding/payment-method`);
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -145,18 +164,20 @@ export function PaymentMethod() {
   const navigate = useNavigate();
   const { showNewHireReport = true } = onboardingStore.load(contractorId!) ?? {};
   return (
-    <ContractorOnboarding.PaymentMethod
-      contractorId={contractorId!}
-      onEvent={(type) => {
-        if (type === componentEvents.CONTRACTOR_PAYMENT_METHOD_DONE) {
-          navigate(
-            `/contractors/${contractorId}/onboarding/${
-              showNewHireReport ? "new-hire-report" : "submit"
-            }`,
-          );
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.PaymentMethod
+        contractorId={contractorId!}
+        onEvent={(type) => {
+          if (type === componentEvents.CONTRACTOR_PAYMENT_METHOD_DONE) {
+            navigate(
+              `/contractors/${contractorId}/onboarding/${
+                showNewHireReport ? "new-hire-report" : "submit"
+              }`,
+            );
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -165,15 +186,17 @@ export function NewHireReport() {
   const navigate = useNavigate();
   const { selfOnboarding } = onboardingStore.load(contractorId!) ?? {};
   return (
-    <ContractorOnboarding.NewHireReport
-      contractorId={contractorId!}
-      selfOnboarding={selfOnboarding}
-      onEvent={(type) => {
-        if (type === componentEvents.CONTRACTOR_NEW_HIRE_REPORT_DONE) {
-          navigate(`/contractors/${contractorId}/onboarding/submit`);
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.NewHireReport
+        contractorId={contractorId!}
+        selfOnboarding={selfOnboarding}
+        onEvent={(type) => {
+          if (type === componentEvents.CONTRACTOR_NEW_HIRE_REPORT_DONE) {
+            navigate(`/contractors/${contractorId}/onboarding/submit`);
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -182,24 +205,26 @@ export function Submit() {
   const navigate = useNavigate();
   const { selfOnboarding } = onboardingStore.load(contractorId!) ?? {};
   return (
-    <ContractorOnboarding.ContractorSubmit
-      contractorId={contractorId!}
-      selfOnboarding={selfOnboarding}
-      onEvent={(type, payload) => {
-        if (type !== componentEvents.CONTRACTOR_SUBMIT_DONE) return;
-        // On the admin path the SDK fires submit/done twice: once right after
-        // the mutation (no onboardingStatus) and again from the "Done" button on
-        // the confirmation screen it renders next. Only the second one should
-        // leave, or the admin never sees the confirmation.
-        const { onboardingStatus } = (payload ?? {}) as {
-          onboardingStatus?: string;
-        };
-        if (selfOnboarding || onboardingStatus !== undefined) {
-          onboardingStore.clear(contractorId!);
-          navigate("/contractors");
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorOnboarding.ContractorSubmit
+        contractorId={contractorId!}
+        selfOnboarding={selfOnboarding}
+        onEvent={(type, payload) => {
+          if (type !== componentEvents.CONTRACTOR_SUBMIT_DONE) return;
+          // On the admin path the SDK fires submit/done twice: once right after
+          // the mutation (no onboardingStatus) and again from the "Done" button on
+          // the confirmation screen it renders next. Only the second one should
+          // leave, or the admin never sees the confirmation.
+          const { onboardingStatus } = (payload ?? {}) as {
+            onboardingStatus?: string;
+          };
+          if (selfOnboarding || onboardingStatus !== undefined) {
+            onboardingStore.clear(contractorId!);
+            navigate("/contractors");
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -207,17 +232,19 @@ export function Dismiss() {
   const { contractorId } = useParams<"contractorId">();
   const navigate = useNavigate();
   return (
-    <ContractorManagement.Dismissal
-      contractorId={contractorId!}
-      onEvent={(type) => {
-        if (
-          type === componentEvents.CONTRACTOR_DISMISSAL_SCHEDULED ||
-          type === componentEvents.CANCEL
-        ) {
-          navigate("/contractors");
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorManagement.Dismissal
+        contractorId={contractorId!}
+        onEvent={(type) => {
+          if (
+            type === componentEvents.CONTRACTOR_DISMISSAL_SCHEDULED ||
+            type === componentEvents.CANCEL
+          ) {
+            navigate("/contractors");
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -225,17 +252,19 @@ export function Rehire() {
   const { contractorId } = useParams<"contractorId">();
   const navigate = useNavigate();
   return (
-    <ContractorManagement.Rehire
-      contractorId={contractorId!}
-      onEvent={(type) => {
-        if (
-          type === componentEvents.CONTRACTOR_REHIRE_SCHEDULED ||
-          type === componentEvents.CANCEL
-        ) {
-          navigate("/contractors");
-        }
-      }}
-    />
+    <BackToContractors>
+      <ContractorManagement.Rehire
+        contractorId={contractorId!}
+        onEvent={(type) => {
+          if (
+            type === componentEvents.CONTRACTOR_REHIRE_SCHEDULED ||
+            type === componentEvents.CANCEL
+          ) {
+            navigate("/contractors");
+          }
+        }}
+      />
+    </BackToContractors>
   );
 }
 
@@ -263,34 +292,36 @@ export function Dashboard() {
   const navigate = useNavigate();
   const base = `/contractors/${contractorId}`;
   return (
-    <ContractorManagement.Dashboard
-      contractorId={contractorId!}
-      selectedTab={parseDashboardTab(tab)}
-      onEvent={(type, payload) => {
-        switch (type) {
-          case componentEvents.CONTRACTOR_DASHBOARD_TAB_CHANGE: {
-            const { tab: next } = payload as {
-              tab: ContractorManagement.DashboardTab;
-            };
-            navigate(`${base}/${next}`);
-            break;
+    <BackToContractors>
+      <ContractorManagement.Dashboard
+        contractorId={contractorId!}
+        selectedTab={parseDashboardTab(tab)}
+        onEvent={(type, payload) => {
+          switch (type) {
+            case componentEvents.CONTRACTOR_DASHBOARD_TAB_CHANGE: {
+              const { tab: next } = payload as {
+                tab: ContractorManagement.DashboardTab;
+              };
+              navigate(`${base}/${next}`);
+              break;
+            }
+            case componentEvents.CONTRACTOR_MANAGEMENT_PROFILE_EDIT_REQUESTED:
+              navigate(`${base}/profile/edit`);
+              break;
+            case componentEvents.CONTRACTOR_MANAGEMENT_ADDRESS_EDIT_REQUESTED:
+              navigate(`${base}/address/edit`);
+              break;
+            case componentEvents.CONTRACTOR_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED:
+            case componentEvents.CONTRACTOR_MANAGEMENT_PAYMENT_METHOD_CARD_EDIT_REQUESTED:
+              navigate(`${base}/payment-method/edit`);
+              break;
+            case componentEvents.CONTRACTOR_MANAGEMENT_COMPENSATION_EDIT_REQUESTED:
+              navigate(`${base}/compensation/edit`);
+              break;
           }
-          case componentEvents.CONTRACTOR_MANAGEMENT_PROFILE_EDIT_REQUESTED:
-            navigate(`${base}/profile/edit`);
-            break;
-          case componentEvents.CONTRACTOR_MANAGEMENT_ADDRESS_EDIT_REQUESTED:
-            navigate(`${base}/address/edit`);
-            break;
-          case componentEvents.CONTRACTOR_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED:
-          case componentEvents.CONTRACTOR_MANAGEMENT_PAYMENT_METHOD_CARD_EDIT_REQUESTED:
-            navigate(`${base}/payment-method/edit`);
-            break;
-          case componentEvents.CONTRACTOR_MANAGEMENT_COMPENSATION_EDIT_REQUESTED:
-            navigate(`${base}/compensation/edit`);
-            break;
-        }
-      }}
-    />
+        }}
+      />
+    </BackToContractors>
   );
 }
 
