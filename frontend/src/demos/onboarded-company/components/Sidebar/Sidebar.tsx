@@ -37,33 +37,8 @@ export function Sidebar() {
         <div className={styles.groupHeading}>Manage company</div>
         <ul className={styles.list}>
           <li>
-            <NavLink to="/bank-account" className={linkClass}>
-              Bank account
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/locations" className={linkClass}>
-              Locations
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/federal-taxes" className={linkClass}>
-              Federal Taxes
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/state-taxes" className={linkClass}>
-              State Taxes
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/pay-schedule" className={linkClass}>
-              Pay Schedule
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/documents" className={linkClass}>
-              Documents
+            <NavLink to="/company-settings" className={linkClass}>
+              Company settings
             </NavLink>
           </li>
           <li>

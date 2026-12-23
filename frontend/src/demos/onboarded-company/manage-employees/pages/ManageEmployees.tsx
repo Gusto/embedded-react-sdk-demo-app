@@ -133,6 +133,9 @@ export function JobAndPayTab() {
         navigate(`/employees/${employeeId}/compensation/${jobId}/edit`);
         break;
       }
+      case componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_CARD_HISTORY_REQUESTED:
+        navigate(`/employees/${employeeId}/compensation/history`);
+        break;
       case componentEvents.EMPLOYEE_MANAGEMENT_PAYMENT_METHOD_CARD_ADD_REQUESTED:
         navigate(`/employees/${employeeId}/payment-method/add`);
         break;
@@ -382,6 +385,21 @@ export function CompensationEdit() {
           type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_SUBMITTED ||
           type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_EDIT_FORM_CANCELLED
         ) {
+          navigate(`/employees/${employeeId}/job-and-pay`);
+        }
+      }}
+    />
+  );
+}
+
+export function CompensationHistory() {
+  const { employeeId } = useParams<"employeeId">();
+  const navigate = useNavigate();
+  return (
+    <EmployeeManagement.CompensationHistory
+      employeeId={employeeId!}
+      onEvent={(type) => {
+        if (type === componentEvents.EMPLOYEE_MANAGEMENT_COMPENSATION_HISTORY_CLOSED) {
           navigate(`/employees/${employeeId}/job-and-pay`);
         }
       }}

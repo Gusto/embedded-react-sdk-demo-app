@@ -74,8 +74,10 @@ Top-level flows:
   - Time off - [time-off/](./frontend/src/demos/onboarded-company/time-off/)
   - Contractors (list, onboarding, dashboard, dismiss/rehire) - [contractors/](./frontend/src/demos/onboarded-company/contractors/)
   - Contractor payments (pay, historical payments, payment history) - [contractor-payments/](./frontend/src/demos/onboarded-company/contractor-payments/)
-  - Company settings (bank account, locations, federal taxes, state taxes, pay
-    schedule, documents) - [pages/](./frontend/src/demos/onboarded-company/pages/)
+  - Company settings (dashboard tabs for company details, pay, taxes and
+    documents, plus each card's edit/manage screen: industry, locations, pay
+    schedules, bank account, federal and state taxes, tax rates, tax payments,
+    signatory, company forms) - [company-settings/](./frontend/src/demos/onboarded-company/company-settings/)
 - **Employee onboarding** - [frontend/src/demos/employee-onboarding/](./frontend/src/demos/employee-onboarding/) -
   onboard a new employee as an admin.
 - **Employee self-onboarding** - [frontend/src/demos/employee-self-onboarding/](./frontend/src/demos/employee-self-onboarding/) -
@@ -89,8 +91,7 @@ For even more customization, composite blocks broken into individually routed su
   - State taxes - [StateTaxesComposition.tsx](./frontend/src/demos/company-onboarding/block-compositions/StateTaxesComposition.tsx)
   - Document signer + signatory management - [CompanyDocumentSignerComposition.tsx](./frontend/src/demos/company-onboarding/block-compositions/CompanyDocumentSignerComposition.tsx) -
     splits the document-signing step into routed sub-steps: document list, assign
-    signatory (create or invite), and sign a form. Also reused by the
-    onboarded-company Documents settings page ([onboarded-company/pages/Documents.tsx](./frontend/src/demos/onboarded-company/pages/Documents.tsx)).
+    signatory (create or invite), and sign a form.
 - **Employee onboarding**
   - Compensation - [CompensationComposition.tsx](./frontend/src/demos/employee-onboarding/block-compositions/CompensationComposition.tsx)
 - **Employee self-onboarding**

@@ -6,6 +6,7 @@ import {
   CompensationAdd,
   CompensationAddAnother,
   CompensationEdit,
+  CompensationHistory,
   ContinueOnboarding,
   DeductionAdd,
   DeductionEdit,
@@ -48,6 +49,7 @@ export const ManageEmployeesRoutes = (
       <Route path="documents/:formId" element={<DocumentView />} />
       <Route path="compensation/add" element={<CompensationAdd />} />
       <Route path="compensation/add-another" element={<CompensationAddAnother />} />
+      <Route path="compensation/history" element={<CompensationHistory />} />
       <Route path="compensation/:jobId/edit" element={<CompensationEdit />} />
       <Route path="deductions/add" element={<DeductionAdd />} />
       <Route path="deductions/:deductionId/edit" element={<DeductionEdit />} />

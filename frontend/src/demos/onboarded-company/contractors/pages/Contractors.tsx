@@ -281,8 +281,12 @@ function parseDashboardTab(
 }
 
 // Dashboard renders the tabbed cards (profile, address, payment method,
-// compensation, documents). We control `selectedTab` from the URL so each tab is
-// linkable, and swap a card for its edit form on the card's *Requested event.
+// compensation, recent payments, documents). We control `selectedTab` from the
+// URL so each tab is linkable, and swap a card for its edit form on the card's
+// *Requested event. The Recent payments card's paymentSelected is left
+// unhandled: its payload has no payment group id, so the routable
+// <ContractorManagement.PaymentStatement> can't render it. Use
+// <ContractorManagement.DashboardFlow> if you need that statement view.
 export function Dashboard() {
   const { contractorId, tab } = useParams<"contractorId" | "tab">();
   const navigate = useNavigate();
